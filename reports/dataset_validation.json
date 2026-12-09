@@ -1,0 +1,29 @@
+{
+  "total_psg_files": 1,
+  "valid_pairs": [
+    {
+      "psg_file": "data\\raw\\SC4001E0-PSG.edf",
+      "hypno_file": "data\\raw\\SC4001EC-Hypnogram.edf",
+      "subject_id": "SC400",
+      "channels": [
+        "EEG Fpz-Cz",
+        "EEG Pz-Oz",
+        "EOG horizontal",
+        "Resp oro-nasal",
+        "EMG submental",
+        "Temp rectal",
+        "Event marker"
+      ],
+      "sfreq": 100.0,
+      "duration_seconds": 79499.99
+    }
+  ],
+  "rejected_files": [],
+  "summary": {
+    "valid_count": 1,
+    "rejected_count": 0,
+    "subject_ids": [
+      "SC400"
+    ]
+  }
+}

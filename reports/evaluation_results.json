@@ -1,0 +1,171 @@
+{
+  "dataset_info": {
+    "test_subjects": [
+      "SC400"
+    ],
+    "test_samples": 399
+  },
+  "models": {
+    "TSMixer": {
+      "accuracy": 0.5012531328320802,
+      "cohen_kappa": 0.0,
+      "macro_f1": 0.1335559265442404,
+      "macro_precision": 0.2,
+      "macro_recall": 0.10025062656641603,
+      "weighted_f1": 0.6677796327212021,
+      "weighted_precision": 1.0,
+      "weighted_recall": 0.5012531328320802,
+      "per_class": {
+        "Wake": {
+          "precision": 1.0,
+          "recall": 0.5012531328320802,
+          "f1_score": 0.667779632721202,
+          "support": 399
+        },
+        "N1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        },
+        "N2": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        },
+        "N3": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        },
+        "REM": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        }
+      },
+      "confusion_matrix": [
+        [
+          200,
+          0,
+          56,
+          142,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "inference_ms_per_sample": 0.7843242253277236
+    },
+    "LSTM_Baseline": {
+      "accuracy": 1.0,
+      "cohen_kappa": 0.0,
+      "macro_f1": 0.2,
+      "macro_precision": 0.2,
+      "macro_recall": 0.2,
+      "weighted_f1": 1.0,
+      "weighted_precision": 1.0,
+      "weighted_recall": 1.0,
+      "per_class": {
+        "Wake": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 399
+        },
+        "N1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        },
+        "N2": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        },
+        "N3": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        },
+        "REM": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        }
+      },
+      "confusion_matrix": [
+        [
+          399,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "sanity_warning": "WARNING: Accuracy > 98% is suspiciously high. Inspect subject split to ensure zero subject-level data leakage.",
+      "inference_ms_per_sample": 0.7795887184621099
+    }
+  }
+}

@@ -1,0 +1,69 @@
+# Central Project Configuration
+
+dataset:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  metadata_dir: "data/metadata"
+  invalid_dir: "data/invalid"
+  physionet_base_url: "https://physionet.org/files/sleep-edfx/1.0.0/"
+  study_type: "sleep-cassette" # sleep-cassette or sleep-telemetry
+  subset_subjects: 20          # Number of subjects to download for development
+  records_file: "RECORDS"
+
+signals:
+  primary_channels:
+    - "EEG Fpz-Cz"
+  secondary_channels:
+    - "EEG Pz-Oz"
+  target_sampling_rate: 100.0  # Hz
+  filter:
+    low_cut: 0.5               # Hz
+    high_cut: 30.0             # Hz
+    notch_filter: null         # Optional powerline noise filter
+
+segmentation:
+  epoch_duration: 30.0         # seconds
+  stride_duration: 30.0        # seconds (non-overlapping)
+  target_classes: 5
+  class_names: ["Wake", "N1", "N2", "N3", "REM"]
+  raw_label_mapping:
+    "Sleep stage W": 0
+    "Sleep stage 1": 1
+    "Sleep stage 2": 2
+    "Sleep stage 3": 3
+    "Sleep stage 4": 3         # Combined S3 + S4 into N3
+    "Sleep stage R": 4
+  exclude_labels:
+    - "Movement time"
+    - "Sleep stage ?"
+
+model:
+  tsmix:
+    num_blocks: 4
+    hidden_dim: 128
+    dropout: 0.2
+    sequence_length: 3000      # 30 seconds * 100 Hz
+    num_channels: 1            # EEG Fpz-Cz
+    num_classes: 5
+  lstm:
+    hidden_dim: 128
+    num_layers: 2
+    dropout: 0.2
+    bidirectional: true
+
+training:
+  seed: 42
+  batch_size: 64
+  epochs: 25
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stopping_patience: 5
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  checkpoints_dir: "models/checkpoints"
+  quick_test_subjects: 3
+
+app:
+  upload_limit_mb: 200
+  max_preview_seconds: 300
